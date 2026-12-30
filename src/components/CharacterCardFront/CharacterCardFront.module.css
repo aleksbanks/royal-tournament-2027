@@ -1,0 +1,117 @@
+.front {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.55rem 0.55rem 0.6rem;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #3a2416, #24150d 42%, #1a100b);
+  color: #f2eadd;
+}
+
+.portrait {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  border: 2px solid color-mix(in srgb, var(--card-accent) 75%, #f2eadd);
+  box-shadow:
+    inset 0 0 0 3px #1a100b,
+    0 0 0 1px #0d0806;
+}
+
+.banner {
+  flex: 0 0 auto;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.5rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 70%, #f2eadd);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card-accent) 28%, #2a1a10),
+      #24150d
+    );
+  text-align: center;
+}
+
+.characterName {
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.38rem, 5.8vw, 1.74rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.playerName {
+  margin-top: 0.12rem;
+  color: #f7f1e4;
+  font-family: var(--font-body), serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.meta {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.guildName {
+  font-family: var(--font-display), serif;
+  font-size: 0.98rem;
+}
+
+.panel {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.65rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, #6b4a28);
+  background:
+    linear-gradient(
+      180deg,
+      #f6efe2,
+      color-mix(in srgb, var(--card-accent) 12%, #efe2cc)
+    );
+  color: #402512;
+}
+
+.description {
+  font-size: 1.12rem;
+  line-height: 1.34;
+  text-align: center;
+}
+
+.artifact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--card-accent) 50%, transparent);
+  font-size: 1.02rem;
+  text-align: center;
+}
+
+.artifact span {
+  font-family: var(--font-script), cursive;
+  font-size: 1.12rem;
+  color: var(--card-accent-ink);
+}
+
+.front[data-guild='golden-sun'] {
+  --card-accent: #d4af37;
+  --card-accent-ink: #7a6114;
+}
+
+.front[data-guild='silver-moon'] {
+  --card-accent: #b7bcc4;
+  --card-accent-ink: #4d5560;
+}

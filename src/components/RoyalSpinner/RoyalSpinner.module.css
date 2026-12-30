@@ -1,0 +1,72 @@
+.spinner {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.sm {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.md {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.sm .ring {
+  border-width: 1.5px;
+}
+
+.sm .core {
+  width: 0.38rem;
+  height: 0.38rem;
+}
+
+.ring,
+.core {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ring {
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  border-top-color: var(--gold);
+  border-right-color: color-mix(in srgb, var(--gold) 70%, var(--ink));
+  animation: spin 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.core {
+  width: 0.7rem;
+  height: 0.7rem;
+  background:
+    radial-gradient(circle at 35% 30%, #f3de8a, #d4af37 58%, #8a6a2a);
+  box-shadow: 0 0 0.7rem color-mix(in srgb, var(--gold) 45%, transparent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .core {
+    animation: none;
+  }
+}

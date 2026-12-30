@@ -1,0 +1,44 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--parchment) 70%, white),
+      color-mix(in srgb, var(--olive) 18%, var(--parchment))
+    );
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--parchment) 80%, white);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fill {
+  height: 100%;
+}
+
+.plain {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.plain .image {
+  object-fit: contain;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

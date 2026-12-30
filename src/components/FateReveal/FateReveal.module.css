@@ -1,0 +1,429 @@
+.reveal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.stage {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 24rem);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.stageActive {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.waiting {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(1.7rem, 6.5vw, 2.4rem);
+  text-align: center;
+}
+
+.guildName {
+  min-height: 2.4rem;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 400;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms ease;
+}
+
+.guildNameVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chestStage {
+  gap: 0.7rem;
+}
+
+.chestStage.stageActive {
+  transform: none;
+}
+
+.chestScene {
+  position: relative;
+  width: min(100%, 17.5rem);
+  height: 23.5rem;
+  transform-style: preserve-3d;
+}
+
+.chest {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 0.7rem color-mix(in srgb, var(--gold) 28%, transparent))
+    drop-shadow(0 10px 16px color-mix(in srgb, var(--ink) 16%, transparent));
+  transition: opacity 500ms ease;
+}
+
+.drawnCard {
+  position: absolute;
+  bottom: 5.6rem;
+  left: 50%;
+  z-index: 1;
+  width: 8.15rem;
+  height: 12.15rem;
+  margin-left: -4.075rem;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(4.4rem) scale(0.72) rotate(-7deg);
+}
+
+.drawnCardSpin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 850ms ease;
+}
+
+.drawnCardSpinFlipped {
+  animation: flipCard 850ms ease forwards;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 5px solid #3a2414;
+  background: #1a100b;
+  box-shadow:
+    inset 0 0 0 1.5px #d4af37,
+    inset 0 0 0 3.5px #2a1a10,
+    0 10px 18px color-mix(in srgb, var(--ink) 24%, transparent);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.faceBack {
+  transform: rotateY(0deg);
+}
+
+.faceFront {
+  transform: rotateY(180deg);
+}
+
+.compactFront {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.38rem;
+  background:
+    linear-gradient(180deg, #3a2416, #24150d 42%, #1a100b);
+}
+
+.compactPortrait {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, #f2eadd);
+}
+
+.compactName {
+  flex: 0 0 auto;
+  margin-top: 0.28rem;
+  color: #f2eadd;
+  font-family: var(--font-display), serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fullFront {
+  display: none;
+  height: 100%;
+}
+
+.chestStage[data-guild='silver-moon'] .compactPortrait {
+  border-color: color-mix(in srgb, var(--silver) 75%, #f2eadd);
+}
+
+.cardInner {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--gold) 22%, #3a2416),
+      #24150d 58%,
+      #1a100b
+    );
+}
+
+.stud {
+  position: absolute;
+  z-index: 2;
+  width: 0.52rem;
+  height: 0.52rem;
+  border: 1px solid #6b4a28;
+  background:
+    radial-gradient(circle at 35% 30%, #f0d78a, #b0894f 58%, #6b4a28);
+}
+
+.studTl {
+  top: 0.16rem;
+  left: 0.16rem;
+}
+
+.studTr {
+  top: 0.16rem;
+  right: 0.16rem;
+}
+
+.studBl {
+  bottom: 0.16rem;
+  left: 0.16rem;
+}
+
+.studBr {
+  right: 0.16rem;
+  bottom: 0.16rem;
+}
+
+.chestStage[data-guild='golden-sun'] .face {
+  border-color: #3a2414;
+  box-shadow:
+    inset 0 0 0 1.5px #d4af37,
+    inset 0 0 0 3.5px #2a1a10,
+    0 10px 18px color-mix(in srgb, #3a2414 28%, transparent);
+}
+
+.chestStage[data-guild='golden-sun'] .stud {
+  border-color: #8a6a2a;
+  background:
+    radial-gradient(circle at 35% 30%, #f3de8a, #d4af37 55%, #8a6a2a);
+}
+
+.chestStage[data-guild='silver-moon'] .face {
+  border-color: #2a2e34;
+  background: #1c1f24;
+  box-shadow:
+    inset 0 0 0 1.5px #b7bcc4,
+    inset 0 0 0 3.5px #1c1f24,
+    0 10px 18px color-mix(in srgb, #2a2e34 30%, transparent);
+}
+
+.chestStage[data-guild='silver-moon'] .cardInner {
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--silver) 22%, #2a2e34),
+      #1c1f24 58%,
+      #14171b
+    );
+}
+
+.chestStage[data-guild='silver-moon'] .stud {
+  border-color: #7d848e;
+  background:
+    radial-gradient(circle at 35% 30%, #e4e7eb, #b7bcc4 55%, #7d848e);
+}
+
+.stageActive .chest {
+  animation: chestAwaken 1.9s ease;
+}
+
+.stageActive .drawnCard {
+  animation: drawCard 1.85s cubic-bezier(0.22, 0.8, 0.28, 1) 220ms forwards;
+}
+
+.drawnCardSettled {
+  z-index: 3;
+  opacity: 1;
+  animation: none;
+  transform: translateY(-6.5rem);
+}
+
+.expandScript,
+.expandHint {
+  display: none;
+}
+
+.chestStageExpand {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: none;
+  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 0.75rem 14px 0.8rem;
+  transform: none;
+}
+
+.chestStageExpand .expandScript,
+.chestStageExpand .expandHint {
+  display: block;
+}
+
+.chestStageExpand .expandScript {
+  flex: 0 0 auto;
+  font-family: var(--font-script), cursive;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.chestStageExpand .expandHint {
+  flex: 0 0 auto;
+  max-width: 20rem;
+  color: var(--ink);
+  font-family: var(--font-body), serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.chestStageExpand .chestScene {
+  flex: 1 1 auto;
+  width: min(100%, 26rem);
+  height: auto;
+  min-height: 0;
+}
+
+.chestStageExpand .chest,
+.chestStageExpand .waiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chestStageExpand .drawnCard,
+.chestStageExpand .drawnCardSettled {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  animation: none;
+  transform: none;
+  transition:
+    top 950ms ease,
+    right 950ms ease,
+    bottom 950ms ease,
+    left 950ms ease,
+    width 950ms ease,
+    height 950ms ease,
+    margin 950ms ease,
+    transform 950ms ease;
+}
+
+.chestStageExpand .face {
+  border-width: 6px;
+}
+
+.chestStageExpand .compactFront {
+  display: none;
+}
+
+.chestStageExpand .fullFront {
+  display: block;
+}
+
+@keyframes chestAwaken {
+  0%,
+  100% {
+    filter:
+      drop-shadow(0 0 0.7rem color-mix(in srgb, var(--gold) 28%, transparent))
+      drop-shadow(0 10px 16px color-mix(in srgb, var(--ink) 16%, transparent));
+    transform: translateY(0);
+  }
+  45% {
+    filter:
+      drop-shadow(0 0 1.25rem color-mix(in srgb, var(--gold) 58%, transparent))
+      drop-shadow(0 12px 18px color-mix(in srgb, var(--ink) 18%, transparent));
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes flipCard {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes drawCard {
+  0% {
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(4.4rem) scale(0.72) rotate(-7deg);
+  }
+  24% {
+    opacity: 1;
+  }
+  68% {
+    z-index: 1;
+    transform: translateY(-2.4rem) scale(0.92) rotate(1deg);
+  }
+  100% {
+    z-index: 3;
+    opacity: 1;
+    transform: translateY(-6.5rem) scale(1) rotate(2.4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .guildName,
+  .drawnCardSpin,
+  .chest,
+  .chestStageExpand .drawnCard,
+  .chestStageExpand .drawnCardSettled {
+    transition: none;
+  }
+
+  .stage,
+  .guildName {
+    transform: none;
+  }
+
+  .stageActive .chest,
+  .stageActive .drawnCard,
+  .drawnCardSpinFlipped {
+    animation: none;
+  }
+
+  .drawnCardSpinFlipped {
+    transform: rotateY(180deg);
+  }
+
+  .drawnCard,
+  .drawnCardSettled {
+    z-index: 3;
+    opacity: 1;
+    transform: translateY(-6.5rem);
+  }
+}

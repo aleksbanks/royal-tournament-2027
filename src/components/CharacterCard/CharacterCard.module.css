@@ -1,0 +1,135 @@
+.wrap {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100%, 26rem);
+  min-height: 0;
+  margin-inline: auto;
+}
+
+.scene {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  perspective: 1200px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 700ms ease;
+}
+
+.flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 6px solid #3a2414;
+  box-shadow:
+    inset 0 0 0 1.5px #d4af37,
+    inset 0 0 0 3.5px #2a1a10,
+    0 0 0 1px #1a100b,
+    0 12px 22px color-mix(in srgb, var(--ink) 22%, transparent);
+  background: #1a100b;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.stud {
+  position: absolute;
+  z-index: 2;
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1px solid #6b4a28;
+  background:
+    radial-gradient(circle at 35% 30%, #f0d78a, #b0894f 58%, #6b4a28);
+  box-shadow: 0 1px 2px color-mix(in srgb, black 35%, transparent);
+}
+
+.studTl {
+  top: 0.18rem;
+  left: 0.18rem;
+}
+
+.studTr {
+  top: 0.18rem;
+  right: 0.18rem;
+}
+
+.studBl {
+  bottom: 0.18rem;
+  left: 0.18rem;
+}
+
+.studBr {
+  right: 0.18rem;
+  bottom: 0.18rem;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.hint {
+  flex: 0 0 auto;
+  max-width: 20rem;
+  color: var(--ink);
+  font-family: var(--font-body), serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 6px;
+}
+
+.card[data-guild='golden-sun'] .face {
+  border-color: #3a2414;
+  box-shadow:
+    inset 0 0 0 1.5px #d4af37,
+    inset 0 0 0 3.5px #2a1a10,
+    0 0 0 1px #1c100a,
+    0 12px 22px color-mix(in srgb, #3a2414 28%, transparent);
+  background: #2a1a10;
+}
+
+.card[data-guild='golden-sun'] .stud {
+  border-color: #8a6a2a;
+  background:
+    radial-gradient(circle at 35% 30%, #f3de8a, #d4af37 55%, #8a6a2a);
+}
+
+.card[data-guild='silver-moon'] .face {
+  border-color: #2a2e34;
+  box-shadow:
+    inset 0 0 0 1.5px #b7bcc4,
+    inset 0 0 0 3.5px #1c1f24,
+    0 0 0 1px #14171b,
+    0 12px 22px color-mix(in srgb, #2a2e34 30%, transparent);
+  background: #1c1f24;
+}
+
+.card[data-guild='silver-moon'] .stud {
+  border-color: #7d848e;
+  background:
+    radial-gradient(circle at 35% 30%, #e4e7eb, #b7bcc4 55%, #7d848e);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

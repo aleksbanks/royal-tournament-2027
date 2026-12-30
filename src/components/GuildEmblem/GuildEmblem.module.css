@@ -1,0 +1,24 @@
+.emblem {
+  margin-inline: auto;
+}
+
+.sm {
+  width: 2.15rem;
+  margin-inline: 0;
+}
+
+.md {
+  width: 4.25rem;
+}
+
+.lg {
+  width: 8.5rem;
+}
+
+.emblem[data-guild='golden-sun'] {
+  filter: drop-shadow(0 0 0.4rem color-mix(in srgb, var(--gold) 45%, transparent));
+}
+
+.emblem[data-guild='silver-moon'] {
+  filter: drop-shadow(0 0 0.4rem color-mix(in srgb, var(--silver) 55%, transparent));
+}
