@@ -20,19 +20,20 @@ const STEP_TIMINGS: { step: RevealStep; at: number }[] = [
   { step: 'emblem', at: 1400 },
   { step: 'guild', at: 2500 },
   { step: 'card', at: 3700 },
-  { step: 'flip', at: 6100 },
-  { step: 'expand', at: 7600 },
+  { step: 'expand', at: 6100 },
+  { step: 'flip', at: 7600 },
 ];
 
 /**
- * Soft destiny reveal: waiting, guild, card from the chest, flip, then full screen.
+ * Soft destiny reveal: waiting, guild, card from the chest, full screen, then flip.
  */
 export function FateReveal({ player }: FateRevealProps) {
   const router = useRouter();
   const [step, setStep] = useState<RevealStep>('waiting');
   const isCardScene = step === 'card' || step === 'flip' || step === 'expand';
-  const isCardSettled = step === 'flip' || step === 'expand';
-  const isCardFlipped = step === 'flip' || step === 'expand';
+  const isCardExpanded = step === 'expand' || step === 'flip';
+  const isCardSettled = isCardExpanded;
+  const isCardFlipped = step === 'flip';
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -41,7 +42,7 @@ export function FateReveal({ player }: FateRevealProps) {
 
     if (prefersReducedMotion) {
       const showCardId = window.setTimeout(() => {
-        setStep('expand');
+        setStep('flip');
       }, 0);
       const timeoutId = window.setTimeout(() => {
         router.replace('/character');
@@ -95,7 +96,7 @@ export function FateReveal({ player }: FateRevealProps) {
       </div>
 
       <div
-        className={`${styles.stage} ${styles.chestStage} ${isCardScene ? styles.stageActive : ''} ${step === 'expand' ? styles.chestStageExpand : ''}`}
+        className={`${styles.stage} ${styles.chestStage} ${isCardScene ? styles.stageActive : ''} ${isCardExpanded ? styles.chestStageExpand : ''}`}
         aria-hidden={!isCardScene}
         data-guild={player.guildId}
       >
@@ -139,7 +140,7 @@ export function FateReveal({ player }: FateRevealProps) {
                   />
                   <p className={styles.compactName}>{player.characterName}</p>
                 </div>
-                <div className={styles.fullFront} aria-hidden={step !== 'expand'}>
+                <div className={styles.fullFront} aria-hidden={!isCardExpanded}>
                   <CharacterCardFront player={player} />
                 </div>
               </div>

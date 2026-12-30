@@ -45,9 +45,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
+  gap: 0.18rem;
   min-height: 0;
-  margin-top: 0.45rem;
-  padding: 0.4rem 0.6rem 0.45rem;
+  margin-top: 0.4rem;
+  padding: 0.32rem 0.55rem 0.36rem;
   overflow: auto;
   border: 1px solid color-mix(in srgb, var(--card-accent) 45%, #6b4a28);
   background:
@@ -61,14 +62,14 @@
 
 .illustration {
   display: block;
-  width: min(180px, 46vw);
-  height: min(180px, 46vw);
+  width: min(132px, 34vw, 18dvh);
+  height: min(132px, 34vw, 18dvh);
   object-fit: contain;
   background: transparent;
 }
 
 .ornament {
-  width: min(100%, 8.5rem);
+  width: min(100%, 7rem);
 }
 
 .ornament img {
@@ -81,14 +82,14 @@
 .block p,
 .reminder {
   width: 100%;
-  font-size: 1.2rem;
-  line-height: 1.35;
+  font-size: 1.12rem;
+  line-height: 1.28;
   text-align: center;
 }
 
 .block {
   width: 100%;
-  padding: 0.45rem 0.5rem;
+  padding: 0.36rem 0.48rem;
   border: 1px solid color-mix(in srgb, #402512 28%, transparent);
   background: color-mix(in srgb, white 38%, transparent);
 }
@@ -113,7 +114,7 @@
 
 .rewardValue {
   font-family: var(--font-display), serif;
-  font-size: clamp(2rem, 8vw, 2.55rem);
+  font-size: clamp(1.7rem, 7vw, 2.15rem);
   line-height: 1;
   letter-spacing: 0.03em;
 }
@@ -142,12 +143,12 @@
   }
 
   .illustration {
-    width: 96px;
-    height: 96px;
+    width: min(96px, 16dvh);
+    height: min(96px, 16dvh);
   }
 
   .ornament {
-    width: min(100%, 7rem);
+    width: min(100%, 6.2rem);
   }
 
   .description,
@@ -157,6 +158,6 @@
   }
 
   .rewardValue {
-    font-size: 1.7rem;
+    font-size: 1.55rem;
   }
 }

@@ -80,13 +80,18 @@
 }
 
 .hint {
+  display: flex;
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
   max-width: 20rem;
   color: var(--ink);
   font-family: var(--font-body), serif;
   font-size: 1.15rem;
   font-weight: 600;
   font-style: italic;
+  line-height: 1.25;
   letter-spacing: 0.01em;
   text-align: center;
 }
