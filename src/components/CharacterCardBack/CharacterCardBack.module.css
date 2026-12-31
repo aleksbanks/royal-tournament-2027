@@ -62,8 +62,8 @@
 
 .illustration {
   display: block;
-  width: min(132px, 34vw, 18dvh);
-  height: min(132px, 34vw, 18dvh);
+  width: min(132px, 34vw, 18svh);
+  height: min(132px, 34vw, 18svh);
   object-fit: contain;
   background: transparent;
 }
@@ -133,7 +133,7 @@
   --card-accent-ink: #4d5560;
 }
 
-@media (max-height: 700px) {
+@media (max-width: 480px), (max-height: 700px) {
   .banner {
     padding: 0.32rem 0.45rem 0.36rem;
   }
@@ -143,12 +143,12 @@
   }
 
   .illustration {
-    width: min(96px, 16dvh);
-    height: min(96px, 16dvh);
+    width: min(76px, 12svh);
+    height: min(76px, 12svh);
   }
 
   .ornament {
-    width: min(100%, 6.2rem);
+    width: min(100%, 5.6rem);
   }
 
   .description,

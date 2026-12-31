@@ -275,6 +275,7 @@
   width: 100%;
   max-width: none;
   height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   padding: 0.55rem 14px 0.55rem;
   transform: none;
 }

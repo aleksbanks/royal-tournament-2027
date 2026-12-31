@@ -19,6 +19,7 @@ html {
   height: 100%;
   min-height: 100%;
   min-height: 100dvh;
+  min-height: 100svh;
   color-scheme: light;
 }
 
@@ -45,6 +46,7 @@ body {
 body {
   min-height: 100%;
   min-height: 100dvh;
+  min-height: 100svh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
   color: var(--ink);
